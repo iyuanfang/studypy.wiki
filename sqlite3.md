@@ -20,10 +20,18 @@ c = conn.cursor()
 
 c.execute('''CREATE TABLE Book
        (ID INTEGER PRIMARY KEY AUTOINCREMENT  NOT NULL,
-       TITLE           TEXT    NOT NULL,
-       WORDNUM          INT     NOT NULL);''')
+       Title           TEXT    NOT NULL,
+       WordNum          INT     NOT NULL);''')
 
 conn.commit()
 print("Table Book created successfully")
 conn.close()
 ```
+再用插入一行记录：
+```
+c.execute("INSERT INTO Book (ID,Title,WordNum) values (null,'study py',100000)")
+conn.commit()
+```
+放在conn.close()之前。
+ID设置为自增的，所以指定为null，会自动赋值。也可以指定值，但一般不建议。
+
