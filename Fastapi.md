@@ -15,3 +15,5 @@ pip install uvicorn
     `return {"message": "Hello World"}`
 
 在项目路径运行命令：uvicorn main:app --reload --port=80
+
+打开浏览器，输入 localhost，展示{"message":"Hello World"}
