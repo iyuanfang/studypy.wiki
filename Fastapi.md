@@ -5,7 +5,8 @@ pip install uvicorn
 
 新建main.py，开始第一个路由
 
-```from fastapi import FastAPI
+```
+from fastapi import FastAPI
 app = FastAPI()
 
 @app.get("/")
