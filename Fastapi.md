@@ -5,14 +5,13 @@ pip install uvicorn
 
 新建main.py，开始第一个路由
 
-`from fastapi import FastAPI`
+```from fastapi import FastAPI
+app = FastAPI()
 
-`app = FastAPI()`
-
-
-`@app.get("/")`
-`async def root():`
-    `return {"message": "Hello World"}`
+@app.get("/")
+async def root():
+    return {"message": "Hello World"}
+```
 
 在项目路径运行命令：uvicorn main:app --reload --port=80
 
