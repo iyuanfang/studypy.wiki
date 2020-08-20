@@ -1,5 +1,7 @@
 python3自带了sqlite3的包，无需安装
 
+# 1.连接sqlite库
+
 先使用sqlite3创建数据库，创建use_sqlite.py
 
 ```
@@ -14,7 +16,7 @@ print("sqlite opened")
 
 可以使用 [sqlitebrowser](https://sqlitebrowser.org/) 查看数据库
 
-用下面的语句创建Book表：
+# 2.创建Book表：
 ```
 c = conn.cursor()
 
@@ -27,11 +29,15 @@ conn.commit()
 print("Table Book created successfully")
 conn.close()
 ```
-再用插入一行记录：
+# 3.插入一行记录：
+这里直接使用sql语句来插入
 ```
 c.execute("INSERT INTO Book (ID,Title,WordNum) values (null,'study py',100000)")
 conn.commit()
 ```
-放在conn.close()之前。
+增删改都需要commit，最后conn.close()。
+
 ID设置为自增的，所以指定为null，会自动赋值。也可以指定值，但一般不建议。
+
+# 4.查询插入的记录：
 
