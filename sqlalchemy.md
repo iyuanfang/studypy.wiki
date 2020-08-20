@@ -31,10 +31,26 @@ engine = create_engine("sqlite:///study.db")
 
 session = Session(engine)
 print("sqlalchemy create session")
+```
 
+## 查询Book表全部记录
+大家可以看到，通过sqlalchemy不用写sql语句了，而且query出来直接就映射成了Book对象
+
+sqlite的表名和字段名都是不区分大小写的，我们Book类属性为id，而数据库中为ID，仍然可以正确映射
+```
 books = session.query(Book).all()
 for book in books:
     print("Book id=" + str(book.id) + ",title=" + book.title + ",wordNum=" + str(book.wordNum))
+```
+## 查询Book表并只取第一条记录
+```
+book = session.query(Book).first()
+print("--Book id=" + str(book.id) + ",title=" + book.title + ",wordNum=" + str(book.wordNum))
+```
 
-session.close()
+## 查询Book表加一个查询条件,id=2
+使用filter函数，注意这里是==2
+```
+book = session.query(Book).filter(Book.id == 2).first()
+print("----Book id=" + str(book.id) + ",title=" + book.title + ",wordNum=" + str(book.wordNum))
 ```
