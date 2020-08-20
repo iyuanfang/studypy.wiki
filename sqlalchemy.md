@@ -13,7 +13,7 @@ Base = declarative_base()
 
 class Book(Base):
     __tablename__ = 'Book'
-    id = Column(Integer, primary_key=True)
+    id = Column(Integer, primary_key=True, autoincrement=True)
     title = Column(String(20))
     wordNum = Column(Integer)
 ```
@@ -31,6 +31,14 @@ engine = create_engine("sqlite:///study.db")
 
 session = Session(engine)
 print("sqlalchemy create session")
+```
+## 增加一条Book记录
+这里先初始化book对象
+add后记得要调用commit
+```
+book = Book(title="study py", wordNum=30000)
+session.add(book)
+session.commit()
 ```
 
 ## 查询Book表全部记录
