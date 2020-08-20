@@ -62,3 +62,15 @@ print("--Book id=" + str(book.id) + ",title=" + book.title + ",wordNum=" + str(b
 book = session.query(Book).filter(Book.id == 2).first()
 print("----Book id=" + str(book.id) + ",title=" + book.title + ",wordNum=" + str(book.wordNum))
 ```
+
+## 修改
+```
+session.query(Book).filter(Book.id == 2).update({"title": "updated"})
+session.commit()
+```
+
+## 删除
+```
+session.query(Book).filter(Book.id > 5).delete()
+session.commit()
+```
