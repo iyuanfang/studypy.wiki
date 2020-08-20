@@ -1,5 +1,6 @@
 python3自带了sqlite3的包，无需安装
-学习源码见：
+
+学习源码见：[use_sqlite.py](https://github.com/iyuanfang/studypy/blob/master/use_sqlite.py)
 
 # 1.连接sqlite库
 
