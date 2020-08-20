@@ -53,7 +53,7 @@ app.mount("/static", StaticFiles(directory="static"), name="static")
 
 第一个参数是访问路径，第二个是静态文件夹地址，name无所谓。我们如果把第一个static改成vue，那么刷新页面就会报not found。
 
-但使用http://localhost/vue/index.html可以找到，相当于路径中的vue还是指向static文件夹。我们还是改回static。
+但使用http://localhost/vue/index.html 可以访问到，相当于路径中的vue还是指向static文件夹。我们还是改回static。
 
 接下来就可以编辑index.html页面来体验vue了。具体看[vue3](https://github.com/iyuanfang/studypy/wiki/vue3)
 
