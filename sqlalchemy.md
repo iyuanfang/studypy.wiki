@@ -17,3 +17,24 @@ class Book(Base):
     title = Column(String(20))
     wordNum = Column(Integer)
 ```
+# 2.创建[use_sqlalchemy.py](https://github.com/iyuanfang/studypy/blob/master/use_sqlalchemy.py)
+1. 生成engine，连接sqlite库文件，我们这里是study.db
+2. 生成session
+3. session.query并循环打印
+```
+from model.book import Book
+from sqlalchemy import create_engine
+from sqlalchemy.orm import Session
+
+
+engine = create_engine("sqlite:///study.db")
+
+session = Session(engine)
+print("sqlalchemy create session")
+
+books = session.query(Book).all()
+for book in books:
+    print("Book id=" + str(book.id) + ",title=" + book.title + ",wordNum=" + str(book.wordNum))
+
+session.close()
+```
