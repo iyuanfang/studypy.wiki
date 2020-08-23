@@ -41,7 +41,54 @@ fastapi之所以用的多，一是简单，二是性能好，三是直接集成o
 
 而且每个接口还提供了Try it out 按钮，可以直接调用接口看输入和输出。
 
+# 跑通官方案例
+学习代码的最好方法是实战，而不是把文档从头看到尾
+
+而实战最好步骤又是三步：
+
+**1. 先跑起来成功的案例**
+
+**2. 通过修改出错，搞懂每个文件，每行语句的含义**
+
+**3. 自己尝试从头做，不要完全照抄案例**
+
+为什么不是直接从第三步开始呢？因为如果没有搞懂原理，自己从头做很费时间，出错也不知道为什么。
+
+而第一步可以知道成功跑起来是什么样的，同时增强信心。
+
+第二步则全面搞懂案例和原理，通过故意出错（比如删除一个方法，修改一个定义）来明白错误对应什么，然后自己做才会更快。
+
+我们来跑通fastapi官方与sqlalchemy集成的一个案例。
+
+fastapi官方案例文档在这里[fastapi官方sqlachemy文档](https://fastapi.tiangolo.com/tutorial/sql-databases/)
+
+## 第一步
+我完全照搬文档代码，先创建sql_app包，然后创建各个类，具体可以参见[sql_app](https://github.com/iyuanfang/studypy/tree/master/sql_app)
+
+然后在项目目录命令行运行：uvicorn sql_app.main:app --reload --port=80 就可以跑起来，我喜欢直接绑在80端口
+
+在浏览器输入[接口文档](http://localhost/docs) 可以看到fastapi自动生成的接口文档，这里遵循openapi规范
+
+你也可以在里面通过每个方法的try it out 按钮来尝试调用，先创建一个user，然后创建一个对应的item，然后查询
+
+## 第二步
+我们来理解下案例的代码结构。
+
+[database.py](https://github.com/iyuanfang/studypy/blob/master/sql_app/database.py) 来初始化数据库
+
+有两个类，一个User，一个Item，1对n的关联，一个item对于一个user，一个user有多个item
+
+[models.py](https://github.com/iyuanfang/studypy/blob/master/sql_app/models.py) 是数据模型的定义，继承了Base 类
+
+[schemas.py](https://github.com/iyuanfang/studypy/blob/master/sql_app/schemas.py) 是接口层模型的定义，继承Pydantic的BaseModel
+
+然后[crud.py](https://github.com/iyuanfang/studypy/blob/master/sql_app/crud.py) 做数据层的操作，也就是CRUD，使用sqlalchemy
+
+[main.py](https://github.com/iyuanfang/studypy/blob/master/sql_app/main.py) 就是fastapi的路由层代码，它接收api参数，进行路由，并调用crud.py 完成数据处理
+
+
 # 绑定静态页面
+
 为了方便的体验vue3，我们用fastapi访问静态html的方式
 
 在studypy项目中新建一个文件夹，命名static，里面创建一个html文件，叫index.html
