@@ -32,6 +32,15 @@ async def get_book(book_id):
 
 打开浏览器，输入 http://localhost/books/2  ,展示{"book_id":"2"}
 
+# 查看api文档
+fastapi之所以用的多，一是简单，二是性能好，三是直接集成openapi接口规范。
+
+它自动根据代码生成接口文档，这样减少开发工作量，也避免接口和文档不一致。
+
+通过 http://localhost/docs 可以直接访问接口文档
+
+而且每个接口还提供了Try it out 按钮，可以直接调用接口看输入和输出。
+
 # 绑定静态页面
 为了方便的体验vue3，我们用fastapi访问静态html的方式
 
