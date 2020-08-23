@@ -86,6 +86,10 @@ fastapi官方案例文档在这里[fastapi官方sqlachemy文档](https://fastapi
 
 [main.py](https://github.com/iyuanfang/studypy/blob/master/sql_app/main.py) 就是fastapi的路由层代码，它接收api参数，进行路由，并调用crud.py 完成数据处理
 
+我做java较多，比较习惯分层和分类，不太习惯一个文件里多个类，所以看明白了案例后，准备自己按分层的逻辑实现一遍
+
+所以第三步就是我自己的重写，[rewrite](https://github.com/iyuanfang/studypy/wiki/rewrite)
+
 
 # 绑定静态页面
 
