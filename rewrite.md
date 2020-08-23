@@ -1,0 +1,4 @@
+我按照分层分文件的理念来重写下 fastapi+sqlalchemy的案例
+
+# 分层结构
+我按照mvc的分层方式分了3个package，一个model就是数据model，一个view_model是展示model，也就是fastapi接收参数的对象，一个control是逻辑层，负责组装model，存储和查询。
